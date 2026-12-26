@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { MotionConfig } from "framer-motion";
+import { MotionConfig } from "motion/react";
 import "./globals.css";
 import { OrderBagProvider } from "@/components/OrderBagProvider";
 import { Navbar } from "@/components/Navbar";

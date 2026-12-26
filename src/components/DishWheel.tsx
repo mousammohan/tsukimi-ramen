@@ -1,21 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ArrowRight, Check } from "lucide-react";
 import { DISHES, formatPrice } from "@/data/menu";
 import { useOrderBag } from "@/components/OrderBagProvider";
 import { EASE_EXPO, SplitHeading } from "@/components/motion/primitives";
 
 export function DishWheel() {
   const [[activeIndex, direction], setActive] = useState<[number, number]>([0, 1]);
+  const [addedSlug, setAddedSlug] = useState<string | null>(null);
   const { addItem } = useOrderBag();
   const count = DISHES.length;
   const stepAngle = 360 / count;
   const activeDish = DISHES[activeIndex];
   const wheelRotation = -activeIndex * stepAngle;
+
+  function handleAddActive() {
+    addItem(activeDish);
+    setAddedSlug(activeDish.slug);
+    setTimeout(() => setAddedSlug((s) => (s === activeDish.slug ? null : s)), 1100);
+  }
 
   function next() {
     setActive(([i]) => [(i + 1) % count, 1]);
@@ -141,10 +148,21 @@ export function DishWheel() {
                 </p>
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
                   <button
-                    onClick={() => addItem(activeDish)}
-                    className="h-12 px-7 rounded-full bg-[var(--sumi)] text-[var(--yuzu)] font-bold uppercase text-xs tracking-wider hover:bg-[var(--persimmon)] hover:text-[var(--washi)] active:scale-95 transition-[background-color,color,border-color,transform] duration-200"
+                    onClick={handleAddActive}
+                    className={`h-12 min-w-[190px] px-7 rounded-full font-bold uppercase text-xs tracking-wider inline-flex items-center justify-center gap-1.5 active:scale-95 transition-[background-color,color,transform] duration-200 ${
+                      addedSlug === activeDish.slug
+                        ? "bg-[var(--matcha)] text-[var(--yuzu)]"
+                        : "bg-[var(--sumi)] text-[var(--yuzu)] hover:bg-[var(--persimmon)] hover:text-[var(--washi)]"
+                    }`}
                   >
-                    Add to Bowl — {formatPrice(activeDish.price)}
+                    {addedSlug === activeDish.slug ? (
+                      <>
+                        <Check className="w-4 h-4" />
+                        Added to Bowl
+                      </>
+                    ) : (
+                      <>Add to Bowl — {formatPrice(activeDish.price)}</>
+                    )}
                   </button>
                   <Link
                     href={`/dishes/${activeDish.slug}`}

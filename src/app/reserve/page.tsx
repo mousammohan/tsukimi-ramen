@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { CheckCircle2, Calendar, Users, Clock, Loader2 } from "lucide-react";
 import { useOrderBag } from "@/components/OrderBagProvider";
 import { formatPrice } from "@/data/menu";

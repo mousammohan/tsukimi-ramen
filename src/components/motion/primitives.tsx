@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useSpring } from "framer-motion";
+import { motion, useSpring } from "motion/react";
 import Link from "next/link";
 
 export const EASE_EXPO = [0.22, 1, 0.36, 1] as const;

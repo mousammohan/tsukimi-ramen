@@ -1,6 +1,5 @@
 import { HeroSection } from "@/components/HeroSection";
 import { PromoRibbon } from "@/components/PromoRibbon";
-import { PromoStudio } from "@/components/PromoStudio";
 import { MenuPreview } from "@/components/MenuPreview";
 import { ValuesSection } from "@/components/ValuesSection";
 import { DishWheel } from "@/components/DishWheel";
@@ -12,7 +11,6 @@ export default function HomePage() {
     <>
       <HeroSection />
       <PromoRibbon />
-      <PromoStudio />
       <MenuPreview />
       <ValuesSection />
       <DishWheel />

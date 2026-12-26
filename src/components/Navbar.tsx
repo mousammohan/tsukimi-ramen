@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { Menu, X, ShoppingBag } from "lucide-react";
 import { useOrderBag } from "@/components/OrderBagProvider";
 import { EASE_EXPO, RollText } from "@/components/motion/primitives";

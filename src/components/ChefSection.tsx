@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import Image from "next/image";
 import { MagneticSticker, Reveal, SplitHeading } from "@/components/motion/primitives";
 import { asset } from "@/lib/asset";
@@ -13,7 +13,9 @@ export function ChefSection() {
     offset: ["start end", "end start"],
   });
 
-  const imgY = useTransform(scrollYProgress, [0, 1], [-24, 28]);
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.4 });
+  const imgY = useTransform(smoothProgress, [0, 1], [-28, 32]);
+  const stampRotate = useTransform(smoothProgress, [0, 1], [-24, 24]);
 
   return (
     <section ref={ref} className="px-[var(--gutter)] my-12 md:my-20">
@@ -57,9 +59,12 @@ export function ChefSection() {
                 />
               </motion.div>
             </div>
-            <div className="hidden sm:flex items-center justify-center absolute -bottom-5 -left-5 w-24 h-24 rounded-full bg-[var(--persimmon)] text-[var(--washi)] font-jp text-2xl font-bold shadow-xl -rotate-12">
+            <motion.div
+              style={{ rotate: stampRotate }}
+              className="hidden sm:flex items-center justify-center absolute -bottom-5 -left-5 w-24 h-24 rounded-full bg-[var(--persimmon)] text-[var(--washi)] font-jp text-2xl font-bold shadow-xl"
+            >
               月見
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>
