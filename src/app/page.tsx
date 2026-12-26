@@ -1,21 +1,18 @@
-import { HeroSection } from "@/components/HeroSection";
+import { SHOWCASE_CHAPTERS } from "@/data/showcase";
+import { ExplodedDishChapter } from "@/components/ExplodedDishChapter";
+import { MenuSection } from "@/components/MenuSection";
 import { PromoRibbon } from "@/components/PromoRibbon";
-import { MenuPreview } from "@/components/MenuPreview";
-import { ValuesSection } from "@/components/ValuesSection";
-import { DishWheel } from "@/components/DishWheel";
-import { ChefSection } from "@/components/ChefSection";
-import { ReviewsSection } from "@/components/ReviewsSection";
+import { VisitSection } from "@/components/VisitSection";
 
 export default function HomePage() {
   return (
     <>
-      <HeroSection />
+      {SHOWCASE_CHAPTERS.map((chapter) => (
+        <ExplodedDishChapter key={chapter.number} chapter={chapter} />
+      ))}
+      <MenuSection />
       <PromoRibbon />
-      <MenuPreview />
-      <ValuesSection />
-      <DishWheel />
-      <ChefSection />
-      <ReviewsSection />
+      <VisitSection />
     </>
   );
 }
