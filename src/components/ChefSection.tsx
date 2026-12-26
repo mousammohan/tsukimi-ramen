@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
 import { MagneticSticker, Reveal, SplitHeading } from "@/components/motion/primitives";
 import { asset } from "@/lib/asset";
@@ -13,9 +13,8 @@ export function ChefSection() {
     offset: ["start end", "end start"],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.4 });
-  const imgY = useTransform(smoothProgress, [0, 1], [-28, 32]);
-  const stampRotate = useTransform(smoothProgress, [0, 1], [-24, 24]);
+  const imgY = useTransform(scrollYProgress, [0, 1], [-24, 28]);
+  const stampRotate = useTransform(scrollYProgress, [0, 1], [-20, 20]);
 
   return (
     <section ref={ref} className="px-[var(--gutter)] my-12 md:my-20">

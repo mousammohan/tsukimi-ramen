@@ -52,9 +52,9 @@ export function Navbar() {
     <>
       <header
         style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
-        className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-40 transition-[background-color,border-color] duration-250 ${
           scrolled
-            ? "bg-[var(--sumi)]/90 backdrop-blur-md border-b border-white/10"
+            ? "bg-[var(--sumi)]/95 border-b border-white/10"
             : "bg-transparent"
         }`}
       >
@@ -131,7 +131,7 @@ export function Navbar() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               onClick={() => setMenuOpen(false)}
-              className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50"
+              className="fixed inset-0 bg-black/75 z-50"
             />
             <motion.aside
               key="nav-drawer"

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { Plus, Flame, Clock, ArrowUpRight } from "lucide-react";
+import { Plus, Check, Flame, Clock, ArrowUpRight } from "lucide-react";
 import { DISHES, DishCategory, formatPrice } from "@/data/menu";
 import { useOrderBag } from "@/components/OrderBagProvider";
 import { EASE_EXPO, SplitHeading } from "@/components/motion/primitives";
@@ -20,7 +20,14 @@ const CATEGORIES: ("All" | DishCategory)[] = [
 
 export default function MenuPage() {
   const [selected, setSelected] = useState<"All" | DishCategory>("All");
+  const [addedSlug, setAddedSlug] = useState<string | null>(null);
   const { addItem } = useOrderBag();
+
+  function handleAdd(dish: (typeof DISHES)[number]) {
+    addItem(dish);
+    setAddedSlug(dish.slug);
+    setTimeout(() => setAddedSlug((s) => (s === dish.slug ? null : s)), 1100);
+  }
 
   const filtered =
     selected === "All"
@@ -147,11 +154,24 @@ export default function MenuPage() {
                     )}
                   </div>
                   <button
-                    onClick={() => addItem(dish)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--sumi)] text-[var(--yuzu)] h-10 px-4 text-xs font-bold uppercase tracking-wider hover:bg-[var(--persimmon)] hover:text-[var(--washi)] active:scale-95 transition-[background-color,color,transform] duration-200"
+                    onClick={() => handleAdd(dish)}
+                    className={`inline-flex items-center justify-center gap-1.5 rounded-full h-10 min-w-[88px] px-4 text-xs font-bold uppercase tracking-wider active:scale-95 transition-[background-color,color,transform] duration-150 ${
+                      addedSlug === dish.slug
+                        ? "bg-[var(--matcha)] text-[var(--yuzu)]"
+                        : "bg-[var(--sumi)] text-[var(--yuzu)] hover:bg-[var(--persimmon)] hover:text-[var(--washi)]"
+                    }`}
                   >
-                    <Plus className="w-4 h-4" />
-                    Add
+                    {addedSlug === dish.slug ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" />
+                        Added
+                      </>
+                    ) : (
+                      <>
+                        <Plus className="w-4 h-4" />
+                        Add
+                      </>
+                    )}
                   </button>
                 </div>
               </motion.article>
