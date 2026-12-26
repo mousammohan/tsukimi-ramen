@@ -1,10 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import { OrderBagProvider } from "@/components/OrderBagProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0f1419",
+};
 
 export const metadata: Metadata = {
   title: {
@@ -13,6 +20,11 @@ export const metadata: Metadata = {
   },
   description:
     "Slow-simmered 18-hour broths, daily-milled Hokkaido wheat noodles, and an intimate twelve-seat hinoki counter. Built with Next.js 15 App Router & Framer Motion.",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "TSUKIMI",
+  },
   openGraph: {
     title: "TSUKIMI 月見 — Craft Ramen & Japanese Kitchen",
     description:

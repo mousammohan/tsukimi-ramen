@@ -40,6 +40,8 @@ html {
   scrollbar-gutter: stable;
   background: var(--sumi);
   color: var(--washi);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
 }
 
 body {
@@ -47,8 +49,85 @@ body {
   background: var(--sumi);
   color: var(--washi);
   overflow-x: clip;
+  overscroll-behavior: none;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* Rising steam wisps (composite-only transform + opacity) */
+@keyframes steam-rise {
+  0% {
+    transform: translate3d(0, 18px, 0) scale(0.92);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.24;
+  }
+  100% {
+    transform: translate3d(0, -110px, 0) scale(1.22);
+    opacity: 0;
+  }
+}
+
+.steam-plume {
+  animation: steam-rise 5.6s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes sheen-sweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.16;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.promo-sheen {
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: sheen-sweep 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.slow-spin {
+  animation: slow-spin 22s linear infinite;
 }
 
 .font-display {
@@ -176,7 +255,10 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .stripe-left,
-  .stripe-right {
+  .stripe-right,
+  .steam-plume,
+  .slow-spin,
+  .promo-sheen {
     animation: none !important;
   }
   html {

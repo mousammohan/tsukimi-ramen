@@ -34,7 +34,7 @@ export function DishWheel() {
       <div className="panel max-w-[1360px] mx-auto bg-[var(--sakura)] text-[var(--sumi)] px-6 sm:px-10 md:px-16 py-16 md:py-24 overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Interactive Rotating Dish Wheel (inspired by ko-res .wheel) */}
-          <div className="lg:col-span-6 flex items-center justify-center">
+          <div className="lg:col-span-6 flex items-center justify-center touch-pan-y">
             <div className="relative w-[min(86vw,440px)] aspect-square">
               {/* Outer decorative dashed orbit */}
               <div

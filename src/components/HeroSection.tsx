@@ -64,7 +64,7 @@ export function HeroSection() {
         </div>
       </motion.div>
 
-      {/* Center hero bowl with scroll parallax + subtle rotation */}
+      {/* Center hero bowl with scroll parallax + subtle rotation + rising steam */}
       <motion.div
         style={{ y: bowlY, scale: bowlScale, rotate: bowlRotate }}
         initial={{ opacity: 0, scale: 0.94, y: 28 }}
@@ -72,6 +72,13 @@ export function HeroSection() {
         transition={{ duration: 0.8, ease: EASE_EXPO }}
         className="relative z-10 mx-auto w-[min(86vw,540px)] aspect-square"
       >
+        {/* Subtle composite-only rising steam plumes */}
+        <div aria-hidden="true" className="pointer-events-none absolute -top-12 inset-x-0 flex justify-around px-12 z-20">
+          <span className="steam-plume w-16 h-28 rounded-full bg-white/30 blur-2xl" style={{ animationDelay: "0s" }} />
+          <span className="steam-plume w-20 h-32 rounded-full bg-[var(--yuzu)]/25 blur-2xl" style={{ animationDelay: "1.9s" }} />
+          <span className="steam-plume w-16 h-28 rounded-full bg-white/25 blur-2xl" style={{ animationDelay: "3.4s" }} />
+        </div>
+
         <div className="relative w-full h-full rounded-full overflow-hidden shadow-[0_40px_100px_rgba(0,0,0,0.65)] ring-1 ring-white/15">
           <Image
             src={asset("/images/hero-ramen.jpg")}
@@ -81,6 +88,14 @@ export function HeroSection() {
             sizes="(max-width: 768px) 86vw, 540px"
             className="object-cover"
           />
+        </div>
+
+        {/* Spinning promo seal */}
+        <div
+          aria-hidden="true"
+          className="hidden sm:flex slow-spin items-center justify-center absolute -bottom-3 -right-3 w-24 h-24 rounded-full bg-[var(--persimmon)] text-[var(--washi)] border border-dashed border-white/60 shadow-2xl"
+        >
+          <span className="font-jp text-lg font-bold tracking-widest">月見</span>
         </div>
       </motion.div>
 

@@ -51,6 +51,7 @@ export function Navbar() {
   return (
     <>
       <header
+        style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
         className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${
           scrolled
             ? "bg-[var(--sumi)]/90 backdrop-blur-md border-b border-white/10"
@@ -139,7 +140,11 @@ export function Navbar() {
               exit={{ x: "100%" }}
               transition={{ duration: 0.48, ease: EASE_EXPO }}
               aria-label="Full navigation menu"
-              className="fixed top-0 right-0 bottom-0 w-full max-w-[580px] bg-[var(--matcha)] text-[var(--washi)] z-50 flex flex-col justify-between p-8 md:p-12 overflow-y-auto"
+              style={{
+                paddingTop: "max(2rem, env(safe-area-inset-top, 0px))",
+                paddingBottom: "max(2rem, env(safe-area-inset-bottom, 0px))",
+              }}
+              className="fixed top-0 right-0 bottom-0 w-full max-w-[580px] bg-[var(--matcha)] text-[var(--washi)] z-50 flex flex-col justify-between px-8 md:px-12 overflow-y-auto overscroll-contain"
             >
               <div>
                 <div className="flex items-center justify-between pb-6 border-b border-dashed border-white/25">

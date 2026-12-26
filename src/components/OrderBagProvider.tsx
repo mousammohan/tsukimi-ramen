@@ -153,7 +153,7 @@ export function OrderBagProvider({ children }: { children: React.ReactNode }) {
                 </button>
               </div>
 
-              <div className="flex-1 overflow-y-auto px-7 py-4">
+              <div className="flex-1 overflow-y-auto overscroll-contain px-7 py-4">
                 {items.length === 0 ? (
                   <div className="h-full flex flex-col items-center justify-center text-center gap-4 py-16">
                     <span className="font-jp text-5xl text-[var(--yuzu)]/50">月見</span>
@@ -229,7 +229,10 @@ export function OrderBagProvider({ children }: { children: React.ReactNode }) {
               </div>
 
               {items.length > 0 && (
-                <div className="px-7 py-6 border-t border-dashed border-white/20 bg-[var(--sumi-soft)]">
+                <div
+                  style={{ paddingBottom: "max(1.5rem, env(safe-area-inset-bottom, 0px))" }}
+                  className="px-7 pt-6 border-t border-dashed border-white/20 bg-[var(--sumi-soft)]"
+                >
                   <div className="flex items-center justify-between text-sm text-[var(--washi)]/70 mb-2">
                     <span>Subtotal</span>
                     <span>{formatPrice(subtotal)}</span>
@@ -263,7 +266,8 @@ export function OrderBagProvider({ children }: { children: React.ReactNode }) {
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.25, ease: EASE_EXPO }}
             role="status"
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 rounded-full bg-[var(--yuzu)] text-[var(--sumi)] px-6 py-3 font-bold text-sm shadow-xl flex items-center gap-2 whitespace-nowrap"
+            style={{ bottom: "max(1.5rem, calc(env(safe-area-inset-bottom, 0px) + 0.75rem))" }}
+            className="fixed left-1/2 -translate-x-1/2 z-50 rounded-full bg-[var(--yuzu)] text-[var(--sumi)] px-6 py-3 font-bold text-sm shadow-xl flex items-center gap-2 whitespace-nowrap"
           >
             <ShoppingBag className="w-4 h-4" />
             {toast}
