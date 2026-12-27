@@ -1,3 +1,25 @@
+# TSUKIMI — Craft Ramen & Japanese Kitchen
+
+## Project overview
+Prestige ramen-house website prototype. The problem: a high-end restaurant site must sell the experience, show the menu and take reservations with motion that feels crafted, not templated.
+
+## Features
+- Dynamic dish pages, menu filtering and order bag
+- Reservation API route with validation and confirmation codes
+- Framer Motion parallax, shared-element navigation, reduced-motion support
+- Persistent order bag across pages
+
+## Tech stack
+Next.js 15 (App Router), TypeScript, Framer Motion, next/font, next/image.
+
+## Installation / setup
+See "Getting Started" below: `npm install && npm run dev`.
+
+## Live demo
+Run locally (setup below). No public live demo is claimed for this repo yet.
+
+---
+
 # TSUKIMI 月見 — Craft Ramen & Japanese Kitchen
 
 A prestige **Next.js 15 App Router** restaurant prototype inspired by the editorial color-blocked energy of `ko-res`, reimagined for a contemporary Tokyo ramen house with a Sumi Indigo, Yuzu Amber, Washi Cream, Matcha Moss, and Persimmon Vermilion palette.
