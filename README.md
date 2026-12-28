@@ -16,7 +16,7 @@ Next.js 15 (App Router), TypeScript, Framer Motion, next/font, next/image.
 See "Getting Started" below: `npm install && npm run dev`.
 
 ## Live demo
-Run locally (setup below). No public live demo is claimed for this repo yet.
+https://mousammohan.github.io/tsukimi-ramen/
 
 ---
 
@@ -51,3 +51,7 @@ Build for production:
 npm run build
 npm start
 ```
+
+## Limitations
+
+Prototype with sample menu content. Reservations use the demo API route in this repo; no real tables are booked and no payment is taken.
